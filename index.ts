@@ -7,7 +7,7 @@ import type {
   PolicyStore,
 } from "./types";
 
-class RuleBasedClaimsProcessingService implements ClaimsProcessingService {
+export class RuleBasedClaimsProcessingService implements ClaimsProcessingService {
   private policyStore: PolicyStore;
   constructor(policyStore: PolicyStore) {
     this.policyStore = policyStore;
@@ -17,7 +17,7 @@ class RuleBasedClaimsProcessingService implements ClaimsProcessingService {
   }
 }
 
-class MapBasedPolicyStore implements PolicyStore {
+export class MapBasedPolicyStore implements PolicyStore {
   private store: Map<PolicyID, Policy> = new Map();
   addPolicies(policies: Policy[]): void {
     throw new Error("Method not implemented.");
