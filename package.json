@@ -1,0 +1,20 @@
+{
+  "name": "uplift-insurance-kata",
+  "version": "1.0.0",
+  "description": "A rules engine for insurance claims",
+  "license": "MIT",
+  "author": "nickjdeis@gmail.com",
+  "type": "module",
+  "main": "index.ts",
+  "scripts": {
+    "test": "test",
+    "start": "node index.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.9"
+  },
+  "engines": {
+    "node": "<24"
+  },
+  "engineStrict": true
+}
