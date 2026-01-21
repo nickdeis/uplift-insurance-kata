@@ -18,3 +18,7 @@ I debated about this one, but I felt like having a big `POLICIES` map didn't fee
 ### Going with a rule engine
 
 Whenever I see rules, I see a rule engine. It organizes logic into one place while separating concerns into functions.
+
+## What I do if I had more time
+
+Probably focus on making the rule engine multi-threaded/multi-process.
