@@ -2,7 +2,7 @@
 
 ```sh
 nvm use 24 # Use nodejs v24+
-
+npm start
 ```
 
 ## Choices (and why I made them)

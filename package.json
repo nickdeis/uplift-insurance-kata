@@ -7,8 +7,8 @@
   "type": "module",
   "main": "index.ts",
   "scripts": {
-    "test": "test",
-    "start": "node index.ts"
+    "test": "node --test index.spec.ts",
+    "start": "node --test index.spec.ts"
   },
   "devDependencies": {
     "@types/node": "^25.0.9"
