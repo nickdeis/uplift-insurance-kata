@@ -26,26 +26,40 @@ export type ReasonCode =
   | "NOT_COVERED"
   | "ZERO_PAYOUT";
 
-/**
- * The result returned from claim processing
- */
-export type Evaluation = {
-  approved: boolean;
+export type ApprovedEvaluation = {
+  approved: true;
   payout: number;
+  reasonCode: "APPROVED";
+};
+
+export type FailedEvaluation = {
+  approved: false;
   reasonCode: ReasonCode;
+  payout: 0;
 };
 
 /**
- * A "rule" that can be added to the rule engine
+ * The result returned from claim processing
  */
-export type InsuranceRule = (claim: Claim) => Evaluation;
+export type Evaluation = ApprovedEvaluation | FailedEvaluation;
+
+/**
+ * A "rule" that can be added to the rule engine
+ * It allows for very flexible and "windowing" of results by allowing partial evaluations
+ * but it can also just return a reason code for a rule.
+ * Returning false means the claim passed the rule
+ */
+export type InsuranceRule = (
+  policy: Policy,
+  claim: Claim,
+) => Partial<ApprovedEvaluation> | ReasonCode | false;
 
 /**
  * Abstracts policy storage
  */
 export interface PolicyStore {
   addPolicies(policies: Policy[]): void;
-  getPolicy(policyID: PolicyID): Policy;
+  getPolicy(policyID: PolicyID): Policy | undefined;
 }
 
 export interface ClaimsProcessingService {

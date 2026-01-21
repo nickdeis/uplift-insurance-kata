@@ -1,10 +1,13 @@
-import { describe, it } from "node:test";
+import { describe, test } from "node:test";
 import assert from "node:assert";
-import { RuleBasedClaimsProcessingService, MapBasedPolicyStore } from "./index";
-import type { Claim, Evaluation, Policy } from "./types";
+import {
+  RuleBasedClaimsProcessingService,
+  MapBasedPolicyStore,
+} from "./index.ts";
+import type { Claim, Evaluation, Policy } from "./types.ts";
 
-describe("MapBasedPolicyStore", () => {
-  it("should add and retrieve a policy", () => {
+test("MapBasedPolicyStore", () => {
+  test("should add and retrieve a policy", () => {
     const store = new MapBasedPolicyStore();
     const policy: Policy = {
       policyId: "POL123",
@@ -29,7 +32,7 @@ type RuleUnitTest = {
   testName: string;
 };
 
-describe("RuleBasedClaimsProcessingService", () => {
+test("RuleBasedClaimsProcessingService", () => {
   const POLICIES: Policy[] = [
     {
       policyId: "POL123",
@@ -139,7 +142,7 @@ describe("RuleBasedClaimsProcessingService", () => {
   ];
 
   testCases.forEach(({ testName, claim, expectedResult }) => {
-    it(testName, () => {
+    test(testName, () => {
       const result = rulesBasedService.processClaim(claim);
       assert.deepStrictEqual(result, expectedResult);
     });
