@@ -13,4 +13,8 @@ To be quite honest, I just love showing people this feature of nodejs
 
 ### Using a service oriented pattern
 
-I debated about this one, but I felt like having a big "POLICIES" const didn't feel like I was accomplishing the task
+I debated about this one, but I felt like having a big `POLICIES` map didn't feel like I was accomplishing the task
+
+### Going with a rule engine
+
+Whenever I see rules, I see a rule engine. It organizes logic into one place while separating concerns into functions.

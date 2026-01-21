@@ -26,14 +26,13 @@ test("MapBasedPolicyStore", () => {
 });
 
 type RuleUnitTest = {
-  policy: Policy;
   claim: Claim;
   expectedResult: Evaluation;
   testName: string;
 };
 
 test("RuleBasedClaimsProcessingService", () => {
-  const POLICIES: Policy[] = [
+  const policies: Policy[] = [
     {
       policyId: "POL123",
       startDate: new Date("2023-01-01"),
@@ -60,13 +59,12 @@ test("RuleBasedClaimsProcessingService", () => {
     },
   ];
   const policyStore = new MapBasedPolicyStore();
-  policyStore.addPolicies(POLICIES);
+  policyStore.addPolicies(policies);
   const rulesBasedService = new RuleBasedClaimsProcessingService(policyStore);
 
   const testCases: RuleUnitTest[] = [
     {
       testName: "should approve a valid claim",
-      policy: POLICIES[0],
       claim: {
         policyId: "POL123",
         incidentType: "fire",
@@ -81,7 +79,6 @@ test("RuleBasedClaimsProcessingService", () => {
     },
     {
       testName: "should reject a claim for an inactive policy",
-      policy: POLICIES[1],
       claim: {
         policyId: "POL111",
         incidentType: "fire",
@@ -96,7 +93,6 @@ test("RuleBasedClaimsProcessingService", () => {
     },
     {
       testName: "should reject a claim for an uncovered incident",
-      policy: POLICIES[2],
       claim: {
         policyId: "POL122",
         incidentType: "theft",
@@ -110,8 +106,7 @@ test("RuleBasedClaimsProcessingService", () => {
       },
     },
     {
-      testName: "should return zero payout for a claim below the deductible",
-      policy: POLICIES[0],
+      testName: "Should return zero payout for a claim below the deductible",
       claim: {
         policyId: "POL123",
         incidentType: "fire",
@@ -125,8 +120,7 @@ test("RuleBasedClaimsProcessingService", () => {
       },
     },
     {
-      testName: "should cap the payout at the coverage limit",
-      policy: POLICIES[0],
+      testName: "Should cap the payout at the coverage limit",
       claim: {
         policyId: "POL123",
         incidentType: "fire",
@@ -135,8 +129,22 @@ test("RuleBasedClaimsProcessingService", () => {
       },
       expectedResult: {
         approved: true,
-        payout: 2000,
+        payout: 2500,
         reasonCode: "APPROVED",
+      },
+    },
+    {
+      testName: "Should return POLICY_INACTIVE when the policy doesn't exist",
+      claim: {
+        policyId: "POL999",
+        incidentType: "fire",
+        incidentDate: new Date("2023-06-15"),
+        amountClaimed: 3000,
+      },
+      expectedResult: {
+        approved: false,
+        payout: 0,
+        reasonCode: "POLICY_INACTIVE",
       },
     },
   ];

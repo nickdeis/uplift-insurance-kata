@@ -45,7 +45,7 @@ export class RuleBasedClaimsProcessingService implements ClaimsProcessingService
         //This is always helpful in rule engines
         if (rule.name) {
           console.log(
-            `Claim with policy id ${policy.policyId} failed on rule ${rule.name}`,
+            `Claim with policy id ${claim.policyId} failed on rule ${rule.name}`,
           );
         }
         return { reasonCode: result, approved: false, payout: 0 };
